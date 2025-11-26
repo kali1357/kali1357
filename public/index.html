@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini FaceBook</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">MiniFace</div>
+    <div class="user-panel" id="userPanel">
+      <div class="avatar" id="currentAvatar"></div>
+      <div class="user-info">
+        <div id="currentUser">Гость</div>
+        <small>Онлайн</small>
+      </div>
+      <button id="logoutBtn" class="ghost">Выйти</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Войти или зарегистрироваться</h2>
+      <form id="loginForm" class="stack">
+        <label>
+          Имя пользователя
+          <input type="text" id="username" placeholder="Например, Алекс" required minlength="2">
+        </label>
+        <label>
+          Ссылка на аватар (необязательно)
+          <input type="url" id="avatarUrl" placeholder="https://...">
+        </label>
+        <button type="submit">Продолжить</button>
+      </form>
+    </section>
+
+    <section class="card" id="composerCard" hidden>
+      <h2>Новый пост</h2>
+      <form id="postForm" class="stack">
+        <textarea id="postText" rows="3" placeholder="Что у вас нового?" required></textarea>
+        <button type="submit">Поделиться</button>
+      </form>
+    </section>
+
+    <section class="card" id="feed">
+      <h2>Лента</h2>
+      <div id="posts" class="stack"></div>
+    </section>
+  </main>
+
+  <template id="postTemplate">
+    <article class="post">
+      <div class="post-header">
+        <div class="avatar" data-field="avatar"></div>
+        <div>
+          <div class="author" data-field="author"></div>
+          <div class="meta" data-field="date"></div>
+        </div>
+      </div>
+      <p class="text" data-field="text"></p>
+      <div class="actions">
+        <button class="ghost" data-field="likeBtn"></button>
+        <span class="meta" data-field="likes"></span>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="scripts.js"></script>
+</body>
+</html>
