@@ -1,10 +1,21 @@
-- 👋 Hi, I’m @kali1357
-- 👀 I’m interested in ...
-- 🌱 I’m currently learning ...
-- 💞️ I’m looking to collaborate on ...
-- 📫 How to reach me ...
+# MiniFace — простой клон Facebook
 
-<!---
-kali1357/kali1357 is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-You can click the Preview link to take a look at your changes.
---->
+Небольшой пример соцсети с сервером на Express и статичным фронтендом. Можно регистрироваться по имени, публиковать сообщения и ставить лайки.
+
+## Запуск
+1. Установите зависимости:
+   ```bash
+   npm install
+   ```
+2. Запустите сервер:
+   ```bash
+   npm start
+   ```
+3. Откройте [http://localhost:3000](http://localhost:3000) в браузере. Все данные сохраняются в `data/db.json`.
+
+## API (локальный)
+- `POST /api/users` — создание/вход пользователя по имени и опциональному аватару. Тело: `{ "username": string, "avatarUrl"?: string }`.
+- `GET /api/posts` — получение ленты (отсортирована по дате, с лайками и данными автора).
+- `POST /api/posts` — публикация поста. Тело: `{ "authorId": string, "text": string }`.
+- `POST /api/posts/:id/like` — переключение лайка. Тело: `{ "userId": string }`.
+
